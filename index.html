@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Link Checker — Paste a Short Link</title>
+<meta name="description" content="Paste a short link and jump straight to a free unshortener and AI safety check.">
+<style>
+  :root {
+    --bg: #0f172a;
+    --card-bg: #ffffff;
+    --text-primary: #1d1d1f;
+    --text-secondary: #55565c;
+    --accent: #0f46d7;
+    --accent-hover: #0d3cb8;
+    --border: rgba(15, 23, 42, 0.12);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #0f46d7 0%, #0b2f99 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    padding: 36px 28px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  p.subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 70, 215, 0.15);
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: scale(0.98); }
+  .note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .note a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  footer {
+    margin-top: 28px;
+    text-align: center;
+  }
+  footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  footer a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+  }
+  footer a:hover { text-decoration: underline; }
+  footer .copyright {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+</style>
+</head>
+<body>
+
+  <div>
+    <div class="card">
+      <h1>Paste a Short Link</h1>
+      <p class="subtitle">Check where it really goes before you click, with a free redirect trace and AI safety check.</p>
+
+      <form id="unshortenForm" action="https://unshortener.org/" method="get">
+        <input
+          type="text"
+          id="urlInput"
+          name="url"
+          placeholder="Paste short link here..."
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        >
+        <button type="submit">Check Link</button>
+      </form>
+
+      <p class="note">
+        Powered by <a href="https://unshortener.org/" rel="dofollow">Unshortener.org</a> — a free URL expander and AI link safety checker.
+      </p>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://unshortener.org/">Unshortener Home</a>
+        <a href="https://unshortener.org/blog/">Blog</a>
+        <a href="https://unshortener.org/blog/safety-guides/how-to-check-if-a-link-is-safe-before-clicking">Link Safety Guide</a>
+        <a href="https://unshortener.org/pages/privacy">Privacy</a>
+      </div>
+      <p class="copyright">&copy; 2026 · Link checking powered by Unshortener.org</p>
+    </footer>
+  </div>
+
+  <script>
+    // Redirect straight to unshortener.org with the pasted link as ?url=
+    document.getElementById('unshortenForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = document.getElementById('urlInput').value.trim();
+      if (!val) return;
+      window.location.href = 'https://unshortener.org/?url=' + encodeURIComponent(val);
+    });
+  </script>
+
+</body>
+</html>
