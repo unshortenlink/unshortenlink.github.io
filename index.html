@@ -5,71 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unshorten Link + Free AI Overview (Free)</title>
 <meta name="description" content="Unshorten any short link for free and get an instant AI overview of its destination before you click.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f172a;
-    --card-bg: #ffffff;
-    --text-primary: #1d1d1f;
-    --text-secondary: #55565c;
+    --bg: #ffffff;
+    --text-primary: #1a1a1e;
+    --text-secondary: #5f6368;
     --accent: #0f46d7;
     --accent-hover: #0d3cb8;
-    --border: rgba(15, 23, 42, 0.12);
-    --radius: 14px;
+    --border: #d9dce2;
+    --focus-border: #1a1a1e;
+    --focus-ring: rgba(27, 31, 36, 0.08);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(160deg, #0f46d7 0%, #0b2f99 100%);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg);
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: clamp(20px, 6vw, 40px);
   }
-  .card {
+
+  .wrap {
     width: 100%;
     max-width: 480px;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    padding: 36px 28px;
+  }
+
+  .card {
+    width: 100%;
+    padding: clamp(28px, 7vw, 44px) 0;
     text-align: center;
   }
+
   h1 {
-    font-size: 24px;
+    font-size: clamp(21px, 4.5vw, 27px);
     font-weight: 700;
     color: var(--text-primary);
-    letter-spacing: -0.01em;
-    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin-bottom: 10px;
   }
+
   p.subtitle {
-    font-size: 15px;
+    font-size: clamp(13.5px, 3.2vw, 15px);
     color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 24px;
+    line-height: 1.55;
+    margin-bottom: clamp(22px, 5.5vw, 30px);
   }
+
   form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
+
   input[type="text"] {
     width: 100%;
-    padding: 14px 16px;
-    font-size: 15px;
-    border: 1px solid var(--border);
+    padding: clamp(12px, 3.2vw, 14px) 16px;
+    font-size: clamp(14.5px, 3.4vw, 15px);
+    font-family: inherit;
+    color: var(--text-primary);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
     border-radius: 10px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
+
+  input[type="text"]::placeholder {
+    color: #9a9ea8;
+  }
+
+  input[type="text"]:hover:not(:focus) {
+    border-color: #b7bdcc;
+  }
+
+  /* Neutral gray focus ring — the pattern most dev tools / SaaS products
+     use (GitHub, Linear, Vercel): a near-black border plus a soft gray
+     halo, rather than a colored glow. */
   input[type="text"]:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(15, 70, 215, 0.15);
+    border-color: var(--focus-border);
   }
+
   button {
     width: 100%;
-    padding: 14px;
-    font-size: 15px;
+    padding: clamp(12px, 3.2vw, 14px);
+    font-size: clamp(14.5px, 3.4vw, 15px);
+    font-family: inherit;
     font-weight: 600;
     color: #ffffff;
     background: var(--accent);
@@ -78,46 +110,70 @@
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.15s ease;
   }
+
   button:hover { background: var(--accent-hover); }
   button:active { transform: scale(0.98); }
+  button:focus-visible { outline: 2px solid var(--focus-border); outline-offset: 3px; }
+
   .note {
-    margin-top: 18px;
-    font-size: 13px;
+    margin-top: clamp(16px, 4vw, 20px);
+    font-size: clamp(12.5px, 2.8vw, 13px);
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
   }
+
   .note a {
     color: var(--accent);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
+
   footer {
-    margin-top: 28px;
+    width: 100%;
+    margin-top: clamp(20px, 5vw, 32px);
+    padding-top: clamp(20px, 5vw, 28px);
+    border-top: 1px solid var(--border);
     text-align: center;
   }
+
   footer .footer-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-    font-size: 13px;
+    gap: 16px;
+    font-size: clamp(12.5px, 2.8vw, 13px);
   }
+
   footer a {
-    color: rgba(255,255,255,0.85);
+    color: var(--text-secondary);
     text-decoration: none;
   }
-  footer a:hover { text-decoration: underline; }
+
+  footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
   footer .copyright {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 12px;
-    color: rgba(255,255,255,0.6);
+    color: #9a9ea8;
+  }
+
+  /* Tablet */
+  @media (min-width: 600px) {
+    .wrap { max-width: 520px; }
+  }
+
+  /* Desktop: tighter corners, slightly larger base type for reading distance */
+  @media (min-width: 1024px) {
+    input[type="text"], button { border-radius: 8px; }
+    h1 { font-size: 28px; }
+    p.subtitle { font-size: 15.5px; }
   }
 </style>
 </head>
 <body>
 
-  <div>
+  <div class="wrap">
     <div class="card">
       <h1>Unshorten Link</h1>
       <p class="subtitle">Check where it really goes before you click, with a free redirect trace and AI safety check.</p>
@@ -131,6 +187,7 @@
           autocomplete="off"
           autocapitalize="none"
           spellcheck="false"
+          autofocus
           required
         >
         <button type="submit">Check Link</button>
@@ -153,6 +210,20 @@
   </div>
 
   <script>
+    function focusUrlInput() {
+      var input = document.getElementById('urlInput');
+      if (!input) return;
+      try {
+        input.focus({ preventScroll: true });
+      } catch (e) {
+        input.focus();
+      }
+    }
+
+    // Initial load + back/forward cache (bfcache) restore
+    window.addEventListener('DOMContentLoaded', focusUrlInput);
+    window.addEventListener('pageshow', focusUrlInput);
+
     // Redirect straight to unshortener.org with the pasted link as ?url=
     document.getElementById('unshortenForm').addEventListener('submit', function (e) {
       e.preventDefault();
