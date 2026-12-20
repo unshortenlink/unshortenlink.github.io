@@ -2,9 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>Unshorten Link + Free AI Overview (Free)</title>
 <meta name="description" content="Unshorten any short link for free and get an instant AI overview of its destination before you click.">
+<link rel="canonical" href="https://unshortenlink.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unshortenlink.github.io/">
+<meta property="og:title" content="Unshorten Link + Free AI Overview (Free)">
+<meta property="og:description" content="Unshorten any short link for free and get an instant AI overview of its destination before you click.">
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:url" content="https://unshortenlink.github.io/">
+<meta name="twitter:title" content="Unshorten Link + Free AI Overview (Free)">
+<meta name="twitter:description" content="Unshorten any short link for free and get an instant AI overview of its destination before you click.">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://unshortenlink.github.io/#website",
+      "url": "https://unshortenlink.github.io/",
+      "name": "Unshorten Link",
+      "description": "Unshorten any short link for free and get an instant AI overview of its destination before you click.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://unshortener.org/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://unshortener.org/?url={url}"
+        },
+        "query-input": "required name=url"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://unshortenlink.github.io/#app",
+      "name": "Unshorten Link",
+      "url": "https://unshortenlink.github.io/",
+      "description": "Check where a short link really goes before you click, with a free redirect trace and AI safety check.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "provider": {
+        "@id": "https://unshortener.org/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://unshortener.org/#organization",
+      "name": "Unshortener.org",
+      "url": "https://unshortener.org/"
+    }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,57 +96,63 @@
     -webkit-font-smoothing: antialiased;
     background: var(--bg);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: clamp(20px, 6vw, 40px);
+    justify-content: flex-start;
+    padding: clamp(20px, 4.5vw, 64px);
   }
 
   .wrap {
     width: 100%;
-    max-width: 480px;
+    max-width: min(92vw, 540px);
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
   }
 
   .card {
     width: 100%;
-    padding: clamp(28px, 7vw, 44px) 0;
+    padding: clamp(56px, 14vh, 112px) 0 clamp(28px, 6vw, 64px);
     text-align: center;
   }
 
   h1 {
-    font-size: clamp(21px, 4.5vw, 27px);
+    font-size: clamp(22px, 3.2vw, 40px);
     font-weight: 700;
     color: var(--text-primary);
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: clamp(10px, 1.4vw, 16px);
   }
 
   p.subtitle {
-    font-size: clamp(13.5px, 3.2vw, 15px);
+    font-size: clamp(14px, 1.5vw, 19px);
     color: var(--text-secondary);
     line-height: 1.55;
-    margin-bottom: clamp(22px, 5.5vw, 30px);
+    margin-bottom: clamp(22px, 3.5vw, 40px);
   }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: clamp(14px, 1.6vw, 20px);
   }
 
   input[type="text"] {
     width: 100%;
-    padding: clamp(12px, 3.2vw, 14px) 16px;
-    font-size: clamp(14.5px, 3.4vw, 15px);
+    min-height: 48px;
+    padding: clamp(13px, 1.6vw, 20px) clamp(16px, 2vw, 24px);
+    font-size: clamp(15px, 1.45vw, 18px);
     font-family: inherit;
     color: var(--text-primary);
     background: #ffffff;
     border: 1.5px solid var(--border);
-    border-radius: 10px;
+    border-radius: clamp(10px, 1vw, 14px);
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: none;
+    transition: border-color 0.15s ease;
   }
 
   input[type="text"]::placeholder {
@@ -90,23 +163,23 @@
     border-color: #b7bdcc;
   }
 
-  /* Neutral gray focus ring — the pattern most dev tools / SaaS products
-     use (GitHub, Linear, Vercel): a near-black border plus a soft gray
-     halo, rather than a colored glow. */
+  /* Clean border-only focus state without a box-shadow halo. */
   input[type="text"]:focus {
     border-color: var(--focus-border);
+    box-shadow: none;
   }
 
   button {
     width: 100%;
-    padding: clamp(12px, 3.2vw, 14px);
-    font-size: clamp(14.5px, 3.4vw, 15px);
+    min-height: 48px;
+    padding: clamp(13px, 1.6vw, 20px) clamp(18px, 2vw, 24px);
+    font-size: clamp(15px, 1.45vw, 18px);
     font-family: inherit;
     font-weight: 600;
     color: #ffffff;
     background: var(--accent);
     border: none;
-    border-radius: 10px;
+    border-radius: clamp(10px, 1vw, 14px);
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.15s ease;
   }
@@ -116,8 +189,8 @@
   button:focus-visible { outline: 2px solid var(--focus-border); outline-offset: 3px; }
 
   .note {
-    margin-top: clamp(16px, 4vw, 20px);
-    font-size: clamp(12.5px, 2.8vw, 13px);
+    margin-top: clamp(16px, 2vw, 28px);
+    font-size: clamp(12.5px, 1.15vw, 15px);
     color: var(--text-secondary);
     line-height: 1.55;
   }
@@ -131,8 +204,8 @@
 
   footer {
     width: 100%;
-    margin-top: clamp(20px, 5vw, 32px);
-    padding-top: clamp(20px, 5vw, 28px);
+    margin-top: auto;
+    padding-top: clamp(20px, 3vw, 36px);
     border-top: 1px solid var(--border);
     text-align: center;
   }
@@ -141,8 +214,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 16px;
-    font-size: clamp(12.5px, 2.8vw, 13px);
+    gap: clamp(14px, 2vw, 28px);
+    font-size: clamp(12.5px, 1.15vw, 15px);
   }
 
   footer a {
@@ -153,21 +226,34 @@
   footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
   footer .copyright {
-    margin-top: 12px;
-    font-size: 12px;
+    margin-top: clamp(12px, 1.4vw, 18px);
+    font-size: clamp(12px, 1vw, 13.5px);
     color: #9a9ea8;
   }
 
   /* Tablet */
   @media (min-width: 600px) {
-    .wrap { max-width: 520px; }
+    .wrap { max-width: min(86vw, 680px); }
+    .card { padding-top: clamp(64px, 12vh, 108px); }
   }
 
-  /* Desktop: tighter corners, slightly larger base type for reading distance */
+  /* Desktop: keep centered vertical balance while preserving larger controls */
   @media (min-width: 1024px) {
-    input[type="text"], button { border-radius: 8px; }
-    h1 { font-size: 28px; }
-    p.subtitle { font-size: 15.5px; }
+    body { justify-content: center; }
+    .wrap {
+      flex: 0 1 auto;
+      max-width: min(74vw, 820px);
+    }
+    .card { padding: clamp(28px, 6vw, 64px) 0; }
+    footer { margin-top: clamp(20px, 3vw, 44px); }
+    input[type="text"], button { border-radius: 10px; }
+    h1 { font-size: clamp(32px, 3.1vw, 44px); }
+    p.subtitle { font-size: clamp(16.5px, 1.4vw, 20px); }
+  }
+
+  /* Large Desktop / Ultrawide */
+  @media (min-width: 1440px) {
+    .wrap { max-width: 900px; }
   }
 </style>
 </head>
